@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A doubly positive sequence has nonnegative terms, at least one nonzero term, and satisfies $g_n^2\\ge g_{n-1}g_{n+1}$ for every integer $n\\ge1$. It has no internal zeros. For integers $0\\le i<j<k$, $g_i g_k\\ne0$ implies $g_j\\ne0$. The function inequality allows arbitrary positive real shifts $\\alpha$ and $\\beta$, including $\\alpha>\\beta+1$.",
+      "id": "doubly-positive-sequence",
+      "lean_fragment": "def KalmykovKarpQGamma.DoublyPositive (g : ℕ → ℝ) : Prop :=\n  (∃ n, g n ≠ 0) ∧ (∀ n, 0 ≤ g n) ∧\n    (∀ n : ℕ, 1 ≤ n → g (n - 1) * g (n + 1) ≤ g n ^ 2) ∧\n    (∀ a b c, a < b → b < c → g a ≠ 0 → g c ≠ 0 → g b ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad R_q(t)=\\frac{(q^t;q)_\\infty}{(q;q)_\\infty(1-q)^{1-t}}.",
+      "id": "reciprocal-q-gamma",
+      "lean_fragment": "noncomputable def KalmykovKarpQGamma.reciprocal (q t : ℝ) : ℝ :=\n  (∏' j : ℕ, (1 - q ^ (t + j))) /\n    ((∏' j : ℕ, (1 - q ^ ((j : ℝ) + 1))) * (1 - q) ^ (1 - t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "g(t;x)=\\sum_{n=0}^{\\infty}g_n x^n\\,R_q(t+n),",
+      "id": "series-and-radius",
+      "lean_fragment": "noncomputable def KalmykovKarpQGamma.series (q t x : ℝ) (g : ℕ → ℝ) : ℝ :=\n  ∑' n : ℕ, g n * x ^ n * KalmykovKarpQGamma.reciprocal q (t + n)\n\n/-- The radius of (16) at the unshifted parameter. -/\nnoncomputable def KalmykovKarpQGamma.radius (q t : ℝ) (g : ℕ → ℝ) : ENNReal :=\n  (FormalMultilinearSeries.ofScalars ℝ\n    (fun n => g n * KalmykovKarpQGamma.reciprocal q (t + n))).radius",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $q$ and sequence, all real $\\alpha,\\beta>0$ and $\\mu\\ge\\max(-\\beta,-1)$, and every real $0<x<R_g$, does the strict inequality",
+      "id": "real-shifts-and-evaluation",
+      "lean_fragment": "  ∀ q : ℝ, 0 < q → q < 1 →\n    ∀ g : ℕ → ℝ, KalmykovKarpQGamma.DoublyPositive g →\n      ∀ μ α β : ℝ, 0 < α → 0 < β → max (-β) (-1) ≤ μ →\n        ∀ x : ℝ, 0 < x → ENNReal.ofReal x < KalmykovKarpQGamma.radius q μ g →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "g(\\mu+\\alpha;x)g(\\mu+\\beta;x)-g(\\mu;x)g(\\mu+\\alpha+\\beta;x)>0",
+      "id": "strict-function-turanian",
+      "lean_fragment": "          0 < KalmykovKarpQGamma.series q (μ + α) x g *\n                KalmykovKarpQGamma.series q (μ + β) x g -\n              KalmykovKarpQGamma.series q μ x g *\n                KalmykovKarpQGamma.series q (μ + α + β) x g",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-150bacae796e89d5a6f0713e8245a778756d7c46",
+  "reading": {
+    "en": {
+      "contribution": "The proposition expresses the complete pointwise function inequality on the convergence interval of the reciprocal q-gamma series.",
+      "credit": "S. I. Kalmykov and D. B. Karp posed the function extension in Conjecture 1 of arXiv:1702.03788v1 (13 February 2017), published in J. Math. Anal. Appl. 460 (2018), 332–351. TrureTuring provides the formal counterexample at commit e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+      "motivation": "Kalmykov and Karp ask if strict positivity of the reciprocal q-gamma Turánian extends from positive integer shifts to arbitrary positive real shifts.",
+      "statement": "For $0<q<1$ and a doubly positive real sequence $(g_n)_{n\\ge0}$, let\n$$\ng(t;x)=\\sum_{n=0}^{\\infty}g_n x^n\\,R_q(t+n),\n\\qquad R_q(t)=\\frac{(q^t;q)_\\infty}{(q;q)_\\infty(1-q)^{1-t}}.\n$$\nHere $R_q$ is the reciprocal $q$-gamma function. Write $R_g$ for the radius of convergence of the series at the unshifted parameter $\\mu$.\n\nFor every such $q$ and sequence, all real $\\alpha,\\beta>0$ and $\\mu\\ge\\max(-\\beta,-1)$, and every real $0<x<R_g$, does the strict inequality\n$$\ng(\\mu+\\alpha;x)g(\\mu+\\beta;x)-g(\\mu;x)g(\\mu+\\alpha+\\beta;x)>0\n$$\nhold?",
+      "title": "Kalmykov–Karp Conjecture 1 on positivity of the reciprocal q-gamma Turánian"
+    },
+    "zh": {
+      "contribution": "命题给出倒数 q-伽马级数在其收敛区间内的完整逐点函数不等式。",
+      "credit": "S. I. Kalmykov 和 D. B. Karp 在 2017 年 2 月 13 日发布的 arXiv:1702.03788v1 猜想 1 提出函数推广，期刊版刊于 J. Math. Anal. Appl. 460 (2018), 332–351。TrureTuring 的形式化反例见固定提交 e1232e1d7d19b06c360ba2a2ced25cdf56be908e。",
+      "motivation": "Kalmykov 和 Karp 询问倒数 q-伽马 Turán 差式的严格正性可否从正整数位移推广到任意正实数位移。",
+      "statement": "设 $0<q<1$，实数列 $(g_n)_{n\\ge0}$ 为双重正数列。定义\n$$\ng(t;x)=\\sum_{n=0}^{\\infty}g_n x^n\\,R_q(t+n),\n\\qquad R_q(t)=\\frac{(q^t;q)_\\infty}{(q;q)_\\infty(1-q)^{1-t}}.\n$$\n其中 $R_q$ 是倒数 $q$-伽马函数。设 $R_g$ 为取未位移参数 $\\mu$ 时该级数的收敛半径。\n\n对于每个这样的 $q$ 和数列、任意实数 $\\alpha,\\beta>0$ 和 $\\mu\\ge\\max(-\\beta,-1)$，以及任意实数 $0<x<R_g$，下式是否严格成立？\n$$\ng(\\mu+\\alpha;x)g(\\mu+\\beta;x)-g(\\mu;x)g(\\mu+\\alpha+\\beta;x)>0\n$$",
+      "title": "Kalmykov–Karp 猜想 1 的倒数 q-伽马 Turán 差式正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-225533-78DB-KalmykovKarpQGammaTuranianFunctionPositivity",
+  "review_scope": {
+    "boundary_cases": "The lower bound on μ includes equality. The product definition includes zeros of the reciprocal at nonpositive integers. Both endpoints of the x interval are excluded.",
+    "correspondence": {
+      "conclusion": "g(μ+α;x)g(μ+β;x)−g(μ;x)g(μ+α+β;x)>0.",
+      "correspondence": "The target uses the exact series, shift order and strict sign in the theorem. The denominator is nonzero and the product supplies the reciprocal values at poles. The common convergence radius follows from the asymptotic reciprocal coefficients.",
+      "definitions": "DoublyPositive is the PF₂ sequence condition on p. 3. reciprocal encodes equation (6), series encodes equation (16), and radius encodes the convergence radius of that series.",
+      "hypotheses": "0<q<1, a doubly positive sequence, real α,β>0, μ≥max(−β,−1), and 0<x<R_g at μ.",
+      "reviewer": "site-review-W_RVWo5RadfcHk2xeB8eUEm7r9D0OhJfym_RjURR_uw",
+      "scope": "The full function clause of Conjecture 1. The coefficient clause has its own topic. The final log-concavity sentence is a stated consequence, with separate scope analysis for the positive μ restriction.",
+      "source_statement": "Kalmykov–Karp, arXiv:1702.03788v1, §3, Conjecture 1, p. 12, extending the function inequality in Theorem 3, p. 11."
+    },
+    "dependencies": "The target imports Mathlib. The fixed upstream uses its own corresponding definitions and refutes the full proposition.",
+    "domains": "The parameters and sequence coefficients are real. Sequence indices are natural. The convergence radius is an extended nonnegative real.",
+    "nonvacuity": "The constant sequence one is doubly positive. For q=(93/100)^10, μ=−7/10, α=3/10, β=7/10 the radius is at least 3/2, so x=93/100 is permitted.",
+    "preparer": "site-publication-150bacae796e89d5a6f0713e8245a778756d7c46",
+    "reviewer": "site-review-W_RVWo5RadfcHk2xeB8eUEm7r9D0OhJfym_RjURR_uw",
+    "source_sha256": "11577bd6f781d4ebc86dea14b0cf34d0796ae2420f1b5c40ac5800233cf0e11b",
+    "target_digest": "88cd15c0d588a3d883519fd10bac73c8d692b505719ebba3fe10c1e7f9f2ccb3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Kalmykov",
+      "D. B. Karp"
+    ],
+    "locator": "§3, Conjecture 1, printed p. 12, extending the function positivity clause of Theorem 3, printed p. 11. Equation (16) defines the series. See also pp. 3–4 and equation (6).",
+    "path": "README.md",
+    "prior_credit": "Kalmykov and Karp proposed the extension in arXiv:1702.03788v1, Conjecture 1 (2017). TrureTuring's Lean declaration D5.S3.Analytic.QGammaTuran.FunctionResult.result gives a counterexample for the function clause with the constant unit sequence, q = (93/100)^10, μ = −7/10, α = 3/10, β = 7/10, and x = 93/100.",
+    "revision": "150bacae796e89d5a6f0713e8245a778756d7c46",
+    "sha256": "11577bd6f781d4ebc86dea14b0cf34d0796ae2420f1b5c40ac5800233cf0e11b"
+  },
+  "source_digest": "11577bd6f781d4ebc86dea14b0cf34d0796ae2420f1b5c40ac5800233cf0e11b",
+  "sources": {
+    "README.md": {
+      "sha256": "11577bd6f781d4ebc86dea14b0cf34d0796ae2420f1b5c40ac5800233cf0e11b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Kalmykov–Karp's doubly positive sequences (arXiv:1702.03788v1, p. 3). -/\ndef KalmykovKarpQGamma.DoublyPositive (g : ℕ → ℝ) : Prop :=\n  (∃ n, g n ≠ 0) ∧ (∀ n, 0 ≤ g n) ∧\n    (∀ n : ℕ, 1 ≤ n → g (n - 1) * g (n + 1) ≤ g n ^ 2) ∧\n    (∀ a b c, a < b → b < c → g a ≠ 0 → g c ≠ 0 → g b ≠ 0)\n\n/-- The reciprocal of (6), with its product value at the nonpositive integers. -/\nnoncomputable def KalmykovKarpQGamma.reciprocal (q t : ℝ) : ℝ :=\n  (∏' j : ℕ, (1 - q ^ (t + j))) /\n    ((∏' j : ℕ, (1 - q ^ ((j : ℝ) + 1))) * (1 - q) ^ (1 - t))\n\n/-- The reciprocal q-gamma series in (16). -/\nnoncomputable def KalmykovKarpQGamma.series (q t x : ℝ) (g : ℕ → ℝ) : ℝ :=\n  ∑' n : ℕ, g n * x ^ n * KalmykovKarpQGamma.reciprocal q (t + n)\n\n/-- The radius of (16) at the unshifted parameter. -/\nnoncomputable def KalmykovKarpQGamma.radius (q t : ℝ) (g : ℕ → ℝ) : ENNReal :=\n  (FormalMultilinearSeries.ofScalars ℝ\n    (fun n => g n * KalmykovKarpQGamma.reciprocal q (t + n))).radius\n\n/-- The function positivity clause of Kalmykov–Karp Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℝ, 0 < q → q < 1 →\n    ∀ g : ℕ → ℝ, KalmykovKarpQGamma.DoublyPositive g →\n      ∀ μ α β : ℝ, 0 < α → 0 < β → max (-β) (-1) ≤ μ →\n        ∀ x : ℝ, 0 < x → ENNReal.ofReal x < KalmykovKarpQGamma.radius q μ g →\n          0 < KalmykovKarpQGamma.series q (μ + α) x g *\n                KalmykovKarpQGamma.series q (μ + β) x g -\n              KalmykovKarpQGamma.series q μ x g *\n                KalmykovKarpQGamma.series q (μ + α + β) x g\n",
+    "state": "preparing",
+    "target_digest": "88cd15c0d588a3d883519fd10bac73c8d692b505719ebba3fe10c1e7f9f2ccb3"
+  },
+  "target_id": "proposition"
+}
