@@ -24,6 +24,30 @@
           "value": "猜想询问在定理 3 的完整参数域内，倒数 q-伽马级数的 Turán 函数不等式能否从整数位移推广到任意正实数位移。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound on μ includes equality. The product definition includes zeros of the reciprocal at nonpositive integers. Both endpoints of the x interval are excluded.",
+        "correspondence": {
+          "conclusion": "g(μ+α;x)g(μ+β;x)−g(μ;x)g(μ+α+β;x)>0.",
+          "correspondence": "The target uses the exact series, shift order and strict sign in the theorem. The denominator is nonzero and the product supplies the reciprocal values at poles. The common convergence radius follows from the asymptotic reciprocal coefficients.",
+          "definitions": "DoublyPositive is the PF₂ sequence condition on p. 3. reciprocal encodes equation (6), series encodes equation (16), and radius encodes the convergence radius of that series.",
+          "hypotheses": "0<q<1, a doubly positive sequence, real α,β>0, μ≥max(−β,−1), and 0<x<R_g at μ.",
+          "reviewer": "site-review-W_RVWo5RadfcHk2xeB8eUEm7r9D0OhJfym_RjURR_uw",
+          "scope": "The full function clause of Conjecture 1. The coefficient clause has its own topic. The final log-concavity sentence is a stated consequence, with separate scope analysis for the positive μ restriction.",
+          "source_statement": "Kalmykov–Karp, arXiv:1702.03788v1, §3, Conjecture 1, p. 12, extending the function inequality in Theorem 3, p. 11."
+        },
+        "dependencies": "The target imports Mathlib. The fixed upstream uses its own corresponding definitions and refutes the full proposition.",
+        "domains": "The parameters and sequence coefficients are real. Sequence indices are natural. The convergence radius is an extended nonnegative real.",
+        "evidence": {
+          "audit_sha256": "24bdc2e67651488cb8f2e909ec3ba386a02daa67d9a38bf914e8158cd44e5276",
+          "owner_pull_request": 1,
+          "proposal_sha256": "38a97b6777423e498da5c26fb2303acd9fc82633de7f1faded560568a79999a1"
+        },
+        "nonvacuity": "The constant sequence one is doubly positive. For q=(93/100)^10, μ=−7/10, α=3/10, β=7/10 the radius is at least 3/2, so x=93/100 is permitted.",
+        "preparer": "site-publication-150bacae796e89d5a6f0713e8245a778756d7c46",
+        "reviewer": "site-review-W_RVWo5RadfcHk2xeB8eUEm7r9D0OhJfym_RjURR_uw",
+        "source_sha256": "11577bd6f781d4ebc86dea14b0cf34d0796ae2420f1b5c40ac5800233cf0e11b",
+        "target_digest": "88cd15c0d588a3d883519fd10bac73c8d692b505719ebba3fe10c1e7f9f2ccb3"
+      },
       "source": {
         "authors": [
           "S. I. Kalmykov",
@@ -35,7 +59,7 @@
         "revision": "150bacae796e89d5a6f0713e8245a778756d7c46",
         "sha256": "11577bd6f781d4ebc86dea14b0cf34d0796ae2420f1b5c40ac5800233cf0e11b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "88cd15c0d588a3d883519fd10bac73c8d692b505719ebba3fe10c1e7f9f2ccb3"
     }
   }
