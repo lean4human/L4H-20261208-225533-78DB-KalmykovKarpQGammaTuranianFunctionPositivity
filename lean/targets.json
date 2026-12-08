@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-225533-78DB-KalmykovKarpQGammaTuranianFunctionPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $0<q<1$ and a doubly positive real sequence $(g_n)_{n\\ge0}$, let\n$$\ng(t;x)=\\sum_{n=0}^{\\infty}g_n x^n\\,R_q(t+n),\n\\qquad R_q(t)=\\frac{(q^t;q)_\\infty}{(q;q)_\\infty(1-q)^{1-t}}.\n$$\nHere $R_q$ is the reciprocal $q$-gamma function. Write $R_g$ for the radius of convergence of the series at the unshifted parameter $\\mu$.\n\nFor every such $q$ and sequence, all real $\\alpha,\\beta>0$ and $\\mu\\ge\\max(-\\beta,-1)$, and every real $0<x<R_g$, does the strict inequality\n$$\ng(\\mu+\\alpha;x)g(\\mu+\\beta;x)-g(\\mu;x)g(\\mu+\\alpha+\\beta;x)>0\n$$\nhold?",
+          "title": "Kalmykov–Karp Conjecture 1 on positivity of the reciprocal q-gamma Turánian",
+          "value": "The conjecture asks whether the function inequality for reciprocal q-gamma sums extends from integer shifts to all positive real shifts on the full parameter domain of Theorem 3."
+        },
+        "zh": {
+          "statement": "设 $0<q<1$，实数列 $(g_n)_{n\\ge0}$ 为双重正数列。定义\n$$\ng(t;x)=\\sum_{n=0}^{\\infty}g_n x^n\\,R_q(t+n),\n\\qquad R_q(t)=\\frac{(q^t;q)_\\infty}{(q;q)_\\infty(1-q)^{1-t}}.\n$$\n其中 $R_q$ 是倒数 $q$-伽马函数。设 $R_g$ 为取未位移参数 $\\mu$ 时该级数的收敛半径。\n\n对于每个这样的 $q$ 和数列、任意实数 $\\alpha,\\beta>0$ 和 $\\mu\\ge\\max(-\\beta,-1)$，以及任意实数 $0<x<R_g$，下式是否严格成立？\n$$\ng(\\mu+\\alpha;x)g(\\mu+\\beta;x)-g(\\mu;x)g(\\mu+\\alpha+\\beta;x)>0\n$$",
+          "title": "Kalmykov–Karp 猜想 1 的倒数 q-伽马 Turán 差式正性",
+          "value": "猜想询问在定理 3 的完整参数域内，倒数 q-伽马级数的 Turán 函数不等式能否从整数位移推广到任意正实数位移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Kalmykov",
+          "D. B. Karp"
+        ],
+        "locator": "§3, Conjecture 1, printed p. 12, extending the function positivity clause of Theorem 3, printed p. 11. Equation (16) defines the series. See also pp. 3–4 and equation (6).",
+        "path": "README.md",
+        "prior_credit": "Kalmykov and Karp proposed the extension in arXiv:1702.03788v1, Conjecture 1 (2017). TrureTuring's Lean declaration D5.S3.Analytic.QGammaTuran.FunctionResult.result gives a counterexample for the function clause with the constant unit sequence, q = (93/100)^10, μ = −7/10, α = 3/10, β = 7/10, and x = 93/100.",
+        "revision": "150bacae796e89d5a6f0713e8245a778756d7c46",
+        "sha256": "11577bd6f781d4ebc86dea14b0cf34d0796ae2420f1b5c40ac5800233cf0e11b"
+      },
+      "state": "preparing",
+      "target_digest": "88cd15c0d588a3d883519fd10bac73c8d692b505719ebba3fe10c1e7f9f2ccb3"
+    }
+  }
 }
