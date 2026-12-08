@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is in the support domain. The adjacent inequality begins at one.",
+      "clause": "doubly-positive-sequence",
+      "conclusion": "These conditions select the doubly positive sequences quantified in Theorem 3.",
+      "definitions": "The four conjuncts express nontriviality, nonnegativity, log-concavity and absence of internal zeros.",
+      "dependencies": "The frozen target imports Mathlib and defines this object directly.",
+      "hypotheses": "For every n at least one, the two adjacent terms appear at n−1 and n+1. Nonzero endpoints require each middle term to be nonzero.",
+      "nonvacuity": "The constant sequence g_n=1 satisfies all four conditions.",
+      "quantifiers": "The target ranges over real sequences on all natural indices.",
+      "scope_and_credit": "Kalmykov and Karp, arXiv:1702.03788v1, §2, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=−k for k a natural number, the j=k numerator factor is zero.",
+      "clause": "reciprocal-q-gamma",
+      "conclusion": "This is the reciprocal of equation (6) and gives its continuous extension at poles.",
+      "definitions": "The two products have factors 1−q^(t+j) and 1−q^(j+1). The positive factor (1−q)^(1−t) belongs in the denominator.",
+      "dependencies": "The frozen target imports Mathlib and defines this object directly.",
+      "hypotheses": "With 0<q<1 the denominator product converges to a positive value and the numerator converges by geometric tail estimates.",
+      "nonvacuity": "At t=1 the product quotient equals one.",
+      "quantifiers": "The reciprocal is evaluated at each real t and at every real base 0<q<1.",
+      "scope_and_credit": "Kalmykov and Karp, arXiv:1702.03788v1, §2, p. 4, equation (6).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radius may be infinity, including for finite support.",
+      "clause": "series-and-radius",
+      "conclusion": "The Lean series and extended-real radius express equation (16) and its usual convergence radius.",
+      "definitions": "The nth scalar-series coefficient is g_n R_q(μ+n). Mathlib uses the norm of the associated scalar multilinear coefficient, which is its absolute value.",
+      "dependencies": "The frozen target imports Mathlib and defines this object directly.",
+      "hypotheses": "Inside the radius the series converges absolutely. Each fixed real shift has the same radius since the reciprocal coefficient is asymptotic to a nonzero constant times (1−q)^n.",
+      "nonvacuity": "At the upstream witness the unshifted series converges absolutely at 3/2, so the evaluation at 93/100 lies inside its radius.",
+      "quantifiers": "The series sums over all natural n, with the radius at the unshifted parameter μ.",
+      "scope_and_credit": "ArXiv:1702.03788v1, §3, p. 11, equation (16) and Theorem 3, and p. 12 immediately before Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the μ lower bound is included, and neither endpoint of the x interval is included.",
+      "clause": "real-shifts-and-evaluation",
+      "conclusion": "Conjecture 1 extends the function clause from positive integer α to positive real α. Theorem 3 attaches the α≤β+1 condition to the following coefficient clause.",
+      "definitions": "ENNReal.ofReal x compares the positive real evaluation point with the extended nonnegative radius.",
+      "dependencies": "The frozen target imports Mathlib and defines this object directly.",
+      "hypotheses": "Both shifts are positive, μ is at least max(−β,−1) and x is strictly between zero and the radius.",
+      "nonvacuity": "The counterexample uses α=3/10, β=7/10, μ=−7/10 and x=93/100.",
+      "quantifiers": "q, μ, α, β and x range over the reals, and g over real sequences.",
+      "scope_and_credit": "ArXiv:1702.03788v1, §3, p. 11, Theorem 3 and p. 12, Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero value would falsify strict positivity. The fixed Lean witness gives a strictly negative value.",
+      "clause": "strict-function-turanian",
+      "conclusion": "The difference of the two products is strictly positive.",
+      "definitions": "The two singly shifted series form the first product. The unshifted and doubly shifted series form the subtracted product.",
+      "dependencies": "The frozen target imports Mathlib and defines this object directly.",
+      "hypotheses": "The products use the same q, g and x.",
+      "nonvacuity": "The four evaluated parameters in the counterexample are −2/5, 0, −7/10 and 3/10.",
+      "quantifiers": "The inequality is required for every permitted choice of base, sequence, shifts and interior evaluation point.",
+      "scope_and_credit": "This is the complete function inequality in Kalmykov–Karp Conjecture 1. The fixed TrureTuring declaration FunctionResult.result proves its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "38a97b6777423e498da5c26fb2303acd9fc82633de7f1faded560568a79999a1",
+  "repository": "lean4human/L4H-20261208-225533-78DB-KalmykovKarpQGammaTuranianFunctionPositivity",
+  "reviewer_operation": "site-review-W_RVWo5RadfcHk2xeB8eUEm7r9D0OhJfym_RjURR_uw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original publication request, both language versions of the registered statement, the frozen manuscript and Target.lean give the full function clause of Conjecture 1. The five reviewed clauses cover the sequence class, the reciprocal product, the series and radius, every parameter restriction and the sign of the pointwise Turánian. The original paper separately states its coefficient conclusion and a log-concavity consequence.",
+  "source_digest": "11577bd6f781d4ebc86dea14b0cf34d0796ae2420f1b5c40ac5800233cf0e11b",
+  "target_id": "proposition"
+}
